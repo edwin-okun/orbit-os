@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SKETCH="${1:-nano_diagnostics}"
+case "$SKETCH" in
+  nano_diagnostics|nano_sensors|nano_uart_bridge) ;;
+  *) echo 'Expected nano_diagnostics, nano_sensors or nano_uart_bridge' >&2; exit 2 ;;
+esac
+exec "$ROOT/scripts/arduino" compile --fqbn arduino:mbed_nano:nano33ble \
+  --warnings all --build-path "$ROOT/build/$SKETCH" \
+  "$ROOT/firmware/$SKETCH"

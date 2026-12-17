@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export ARDUINO_DIRECTORIES_DATA="$ROOT/.tools/arduino-data"
+export ARDUINO_DIRECTORIES_DOWNLOADS="$ROOT/.tools/arduino-downloads"
+export ARDUINO_DIRECTORIES_USER="$ROOT/.tools/arduino-user"
+exec "$ROOT/.tools/bin/arduino-cli" "$@"
